@@ -12,24 +12,116 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background-color: #0d1117;
   color: #e6edf3;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
   text-align: center;
 }
 
-h1 {
-  font-size: 2rem;
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  width: 100%;
+  gap: 1.75rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #f0883e;
+  letter-spacing: 0.02em;
+}
+
+.title {
+  font-size: 1.75rem;
   font-weight: 600;
-  line-height: 1.4;
-  max-width: 700px;
+  line-height: 1.45;
+  color: #f0f6fc;
 }
 
-a {
+@media (min-width: 640px) {
+  .title {
+    font-size: 2.15rem;
+  }
+}
+
+.stats-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 2rem;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 520px;
+  min-height: 112px;
+}
+
+.stats-label {
+  font-size: 0.95rem;
+  color: #8b949e;
+}
+
+.stats-number {
+  font-size: 2rem;
+  font-weight: 700;
   color: #58a6ff;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  letter-spacing: -0.02em;
+  min-height: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-a:hover {
-  text-decoration: underline;
+.stats-skeleton {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #8b949e;
+  animation: stats-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes stats-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.action-area {
+  margin-top: 0.5rem;
+}
+
+.official-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  color: #58a6ff;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.official-link:hover {
+  background-color: #30363d;
   color: #79c0ff;
+  border-color: #8b949e;
+  text-decoration: none;
+  transform: translateY(-1px);
 }

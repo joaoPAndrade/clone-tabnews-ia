@@ -1,7 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Curso.dev - IA Generativa',
+  title: 'Em Construção - TabNews',
+  description: 'Estamos nesse extamo momento reconstruindo o TabNews',
 };
 
 export default function RootLayout({ children }) {
