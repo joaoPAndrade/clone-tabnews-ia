@@ -9,11 +9,13 @@ export default function ConfettiEffect() {
   const [recycle, setRecycle] = useState(true);
 
   useEffect(() => {
-    setDimensions({
-      width: window.innerWidth,
-      height: window.innerHeight,
+    const initFrameId = requestAnimationFrame(() => {
+      setDimensions({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+      setIsActive(true);
     });
-    setIsActive(true);
 
     let resizeFrameId;
     const handleResize = () => {
@@ -35,6 +37,7 @@ export default function ConfettiEffect() {
     }, 5000);
 
     return () => {
+      cancelAnimationFrame(initFrameId);
       if (resizeFrameId) {
         cancelAnimationFrame(resizeFrameId);
       }
