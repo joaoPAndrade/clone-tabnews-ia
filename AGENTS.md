@@ -41,3 +41,4 @@ Clone do [TabNews](https://tabnews.com.br) desenvolvido no curso [curso.dev/ia](
 
 1. Edite os arquivos diretamente; evite comandos de busca redundantes (`find`, `ls`).
 2. Mantenha os comandos padronizados com `nvm use`.
+3. Toda rota criada deve possuir um teste E2E que acesse o servidor e o banco de dados reais (sem mocks).
