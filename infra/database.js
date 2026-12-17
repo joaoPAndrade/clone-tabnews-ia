@@ -1,12 +1,20 @@
 import { Client } from 'pg';
 
+function shouldUseSSL(connectionString) {
+  const url = new URL(connectionString);
+  if (url.searchParams.get('sslmode') === 'require') {
+    return true;
+  }
+  return url.hostname !== 'localhost' && url.hostname !== '127.0.0.1';
+}
+
 async function query(queryObject) {
   const clientConfig = process.env.DATABASE_URL
     ? {
         connectionString: process.env.DATABASE_URL,
-        ssl: {
-          rejectUnauthorized: false,
-        },
+        ssl: shouldUseSSL(process.env.DATABASE_URL)
+          ? { rejectUnauthorized: false }
+          : false,
       }
     : {
         host: process.env.POSTGRES_HOST,
